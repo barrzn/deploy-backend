@@ -57,15 +57,6 @@ Route::middleware(['auth:sanctum', 'admin'])
         // filtering
         Route::get('/dashboard/summary', [DashboardController::class, 'index']);
     });
-
-    \Illuminate\Support\Facades\Route::get('/setup-db', function () {
-    \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
-    return response()->json([
-        'status' => 'ok',
-        'output' => \Illuminate\Support\Facades\Artisan::output(),
-        ]);
-    });
-
        
 
 
